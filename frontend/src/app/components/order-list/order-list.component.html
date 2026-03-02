@@ -1,0 +1,93 @@
+<app-header></app-header>
+<app-menu></app-menu>
+
+<div class="main-content">
+  <div class="container-fluid p-4">
+    <div class="row mb-3">
+      <div class="col-md-9">
+        <h4>Order List</h4>
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" [(ngModel)]="search" placeholder="Search..." (keyup.enter)="loadOrders()">
+      </div>
+    </div>
+
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'pending'" (click)="changeTab('pending')">Pending</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'approved'" (click)="changeTab('approved')">Approved</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'rejected'" (click)="changeTab('rejected')">Rejected</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'failed'" (click)="changeTab('failed')">Failed</a>
+      </li>
+    </ul>
+
+    <div *ngIf="loading" class="text-center">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <table class="table table-hover" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Order ID</th>
+          <th>Tag Name</th>
+          <th>Customer</th>
+          <th>Date/Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{order.sno}}</td>
+          <td>{{order.order_id}}</td>
+          <td class="tag-cell">{{order.tag_lists}}</td>
+          <td>{{order.customer_name}}</td>
+          <td>{{order.created_date_time}}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-1" title="View PDF">
+              <i class="fa fa-file-pdf"></i>
+            </button>
+            <button class="btn btn-success btn-sm me-1" (click)="downloadPdf(order.order_id)" title="Download">
+              <i class="fa fa-download"></i>
+            </button>
+            <button class="btn btn-warning btn-sm me-1" (click)="sendMail(order.order_id)" title="Send Mail">
+              <i class="fa fa-envelope"></i>
+            </button>
+            <button *ngIf="activeTab === 'pending'" class="btn btn-success btn-sm me-1" (click)="approveOrder(order.order_id)">
+              <i class="fa fa-check"></i>
+            </button>
+            <button *ngIf="activeTab === 'pending'" class="btn btn-danger btn-sm" (click)="rejectOrder(order.order_id)">
+              <i class="fa fa-times"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav *ngIf="totalPages > 1">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="page === 1">
+          <a class="page-link" (click)="changePage(1)">First</a>
+        </li>
+        <li class="page-item" [class.disabled]="page === 1">
+          <a class="page-link" (click)="changePage(page - 1)">Prev</a>
+        </li>
+        <li class="page-item" *ngFor="let p of [].constructor(totalPages); let i = index" [class.active]="i + 1 === page">
+          <a class="page-link" (click)="changePage(i + 1)">{{i + 1}}</a>
+        </li>
+        <li class="page-item" [class.disabled]="page === totalPages">
+          <a class="page-link" (click)="changePage(page + 1)">Next</a>
+        </li>
+        <li class="page-item" [class.disabled]="page === totalPages">
+          <a class="page-link" (click)="changePage(totalPages)">Last</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

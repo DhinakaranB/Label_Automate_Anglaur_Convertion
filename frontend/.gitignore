@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+*.log
+.env
+LABEL_UI/__pycache__
+# Python
+__pycache__/
+*.pyc

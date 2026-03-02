@@ -1,0 +1,19 @@
+<div class="container-fluid p-4">
+  <h5 class="section-title">Order Uploader</h5>
+  <div class="col-12 px-0">
+    <div class="form-container py-4 bg-white rounded-3 shadow-sm mt-0">
+      <form (ngSubmit)="uploadFiles()">
+        <div class="mb-3 px-4">
+          <label for="formFile" class="form-label">Upload Zip File</label>
+          <div class="d-flex flex-column flex-md-row align-items-stretch">
+            <input class="form-control mb-2 mb-md-0" type="file" (change)="onFileSelect($event)" 
+                   id="formFile" accept=".zip" multiple required>
+            <button type="submit" class="btn btn-primary ms-md-2 px-4" [disabled]="uploading">
+              {{ uploading ? 'Uploading...' : 'Upload' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

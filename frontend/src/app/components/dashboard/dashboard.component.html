@@ -1,0 +1,84 @@
+<app-header></app-header>
+<app-menu></app-menu>
+
+<div class="container-fluid p-4">
+  <h5 class="section-title">Today Order Report</h5>
+  <div class="row">
+    <div class="col mb-3">
+      <div class="stat-card card-red">
+        <small>Total Orders</small>
+        <div class="stat-value">
+          {{orderSummary.total_orders || 0}}
+          <i class="fa {{getArrowIcon(orderSummary.total_orders, orderSummary.yesterday_total_orders)}} fa-xs"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-orange">
+        <small>Total Products</small>
+        <div class="stat-value">
+          {{orderSummary.total_products || 0}}
+          <i class="fa {{getArrowIcon(orderSummary.total_products, orderSummary.yesterday_total_products)}} fa-xs"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-blue">
+        <small>Automated Products</small>
+        <div class="stat-value">
+          {{orderSummary.today_automated_products || 0}}
+          <i class="fa {{getArrowIcon(orderSummary.today_automated_products, orderSummary.yesterday_automated_products)}} fa-xs"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-purple">
+        <small>Manually Processed Products</small>
+        <div class="stat-value">{{orderSummary.today_manually_processed_products || 0}}</div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-green">
+        <small>Failed Products</small>
+        <div class="stat-value">
+          {{orderSummary.today_failed_products || 0}}
+          <i class="fa {{getArrowIcon(orderSummary.today_failed_products, orderSummary.yesterday_failed_products)}} fa-xs"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="section-title">Yesterday Order Report</h5>
+  <div class="row">
+    <div class="col mb-3">
+      <div class="stat-card card-red">
+        <small>Total Orders</small>
+        <div class="stat-value">{{orderSummary.yesterday_total_orders || 0}}</div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-orange">
+        <small>Total Products</small>
+        <div class="stat-value">{{orderSummary.yesterday_total_products || 0}}</div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-blue">
+        <small>Automated Products</small>
+        <div class="stat-value">{{orderSummary.yesterday_automated_products || 0}}</div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-purple">
+        <small>Manually Processed Products</small>
+        <div class="stat-value">{{orderSummary.yesterday_manually_processed_products || 0}}</div>
+      </div>
+    </div>
+    <div class="col mb-3">
+      <div class="stat-card card-green">
+        <small>Failed Products</small>
+        <div class="stat-value">{{orderSummary.yesterday_failed_products || 0}}</div>
+      </div>
+    </div>
+  </div>
+</div>
